@@ -45,7 +45,11 @@ public class DaoCreneau extends DaoModele<Creneau> implements Dao<Creneau>{
 		String heurefc = curseur.getString("HEUREFC");
 		
 		DaoGroupe daoGroupe = new DaoGroupe();
-		Groupe groupe = daoGroupe.findById(curseur.getString("GRPC"));
+		Groupe groupe = null;
+		String grpc = curseur.getString("GRPC");
+		if(grpc != null) {
+			groupe = daoGroupe.findById(grpc);
+		}
 		
 		DaoMat daoMat = new DaoMat();
 		Mat mat = null;

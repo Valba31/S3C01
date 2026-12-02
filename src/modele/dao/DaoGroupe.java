@@ -3,9 +3,10 @@ package modele.dao;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Collection;
-import java.util.Iterator;
 
 import modele.Groupe;
+import modele.dao.requetes.RequeteSelectGroupeById;
+import modele.dao.requetes.RequeteSelectGroupe;
 
 public class DaoGroupe extends DaoModele<Groupe> implements Dao<Groupe>{
 	@Override
@@ -24,14 +25,13 @@ public class DaoGroupe extends DaoModele<Groupe> implements Dao<Groupe>{
 	}
 
 	@Override
-	public Collection<Groupe> findAll() {
-		return DaoTest.selectGroupe();
+	public Collection<Groupe> findAll() throws SQLException{
+		return this.find(new RequeteSelectGroupe());
 	}
 
 	@Override
 	public Groupe findById(String... id) throws SQLException {
-		// TODO Auto-generated method stub
-		return null;
+		return this.findById(new RequeteSelectGroupeById(), id);
 	}
 
 	@Override
